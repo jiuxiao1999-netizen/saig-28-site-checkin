@@ -1,0 +1,200 @@
+{
+  "id": "saig-26",
+  "name": "SAIG 会场室内峰会搭建验收",
+  "venue_name": "SAIG 开发者峰会室内主会场",
+  "source": "builtin",
+  "source_ref": "V2-indoor",
+  "width": 180,
+  "height": 120,
+  "canvas_unit": "dm",
+  "points": [
+    {
+      "name": "主舞台",
+      "kind": "stage",
+      "x": 50,
+      "y": 4,
+      "w": 80,
+      "d": 30,
+      "spec": "8 × 3 × 0.4",
+      "material": "钢台板+黑色地毯",
+      "code": "S01",
+      "area": "舞台大屏区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "舞台台面",
+        "舞台背景",
+        "地毯"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "LED 主屏",
+      "kind": "screen",
+      "x": 50,
+      "y": 0,
+      "w": 80,
+      "d": 4,
+      "spec": "8 × 0.4 × 4.5",
+      "material": "P2.5 室内 LED",
+      "code": "S02",
+      "area": "舞台大屏区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "LED 屏体",
+        "屏幕边框"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "左侧辅屏",
+      "kind": "tv",
+      "x": 10,
+      "y": 5,
+      "w": 15,
+      "d": 5,
+      "spec": "1.5 × 0.5 × 2",
+      "material": "75 寸立式电视",
+      "code": "S03",
+      "area": "舞台大屏区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "辅助屏",
+        "立式支架"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "右侧辅屏",
+      "kind": "tv",
+      "x": 155,
+      "y": 5,
+      "w": 15,
+      "d": 5,
+      "spec": "1.5 × 0.5 × 2",
+      "material": "75 寸立式电视",
+      "code": "S04",
+      "area": "舞台大屏区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "辅助屏",
+        "立式支架"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "剧院式座椅区",
+      "kind": "seating",
+      "x": 35,
+      "y": 45,
+      "w": 110,
+      "d": 50,
+      "spec": "11 × 5 × 0.8",
+      "material": "会议软椅",
+      "code": "S05",
+      "area": "座席区",
+      "team": "搭建二队·座席篷房",
+      "checklist": [
+        "座椅阵列"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "签到台",
+      "kind": "checkin",
+      "x": 60,
+      "y": 108,
+      "w": 24,
+      "d": 6,
+      "spec": "2.4 × 0.6 × 0.75",
+      "material": "雪弗板烤漆台面",
+      "code": "S06",
+      "area": "签到茶歇区",
+      "team": "搭建三队·签到导视",
+      "checklist": [
+        "签到台"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "品牌签到墙",
+      "kind": "signwall",
+      "x": 5,
+      "y": 108,
+      "w": 50,
+      "d": 5,
+      "spec": "5 × 0.5 × 2.4",
+      "material": "桁架+室内灯布",
+      "code": "S07",
+      "area": "签到茶歇区",
+      "team": "搭建三队·签到导视",
+      "checklist": [
+        "背景墙画面"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "茶歇区",
+      "kind": "catering",
+      "x": 120,
+      "y": 105,
+      "w": 55,
+      "d": 15,
+      "spec": "5.5 × 1.5 × 0.9",
+      "material": "长条桌+白色台布",
+      "code": "S08",
+      "area": "签到茶歇区",
+      "team": "搭建三队·签到导视",
+      "checklist": [
+        "长条桌",
+        "台布"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "开发者 Demo 展台",
+      "kind": "booth",
+      "x": 5,
+      "y": 45,
+      "w": 20,
+      "d": 40,
+      "spec": "2 × 4 × 2.2",
+      "material": "标摊铝料+KT 板",
+      "code": "S09",
+      "area": "展区与导播",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "展台主体",
+        "KT 板画面"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "直播导播台",
+      "kind": "control",
+      "x": 155,
+      "y": 50,
+      "w": 20,
+      "d": 20,
+      "spec": "2 × 2 × 1.2",
+      "material": "折叠桌+设备架",
+      "code": "S10",
+      "area": "展区与导播",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "导播台",
+        "设备架"
+      ],
+      "target_image": "target/saig.jpg",
+      "status": "pending"
+    }
+  ]
+}

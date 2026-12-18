@@ -1,0 +1,199 @@
+{
+  "id": "bagong-26",
+  "name": "武汉巴公房子户外活动施工验收",
+  "venue_name": "黎黄陂路·巴公房子广场市集开幕式",
+  "source": "builtin",
+  "source_ref": "V1-outdoor",
+  "width": 240,
+  "height": 160,
+  "canvas_unit": "dm",
+  "points": [
+    {
+      "name": "主舞台",
+      "kind": "stage",
+      "x": 70,
+      "y": 0,
+      "w": 100,
+      "d": 40,
+      "spec": "10 × 4 × 0.6",
+      "material": "铝合金桁架+钢台板+红地毯",
+      "code": "P01",
+      "area": "舞台区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "舞台台面",
+        "舞台背景",
+        "地毯"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "左音响灯光塔",
+      "kind": "audio",
+      "x": 45,
+      "y": 5,
+      "w": 10,
+      "d": 10,
+      "spec": "1 × 1 × 4",
+      "material": "铝合金桁架+线阵音箱",
+      "code": "P02",
+      "area": "舞台区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "灯光塔桁架",
+        "线阵音箱"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "右音响灯光塔",
+      "kind": "audio",
+      "x": 185,
+      "y": 5,
+      "w": 10,
+      "d": 10,
+      "spec": "1 × 1 × 4",
+      "material": "铝合金桁架+线阵音箱",
+      "code": "P03",
+      "area": "舞台区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "灯光塔桁架",
+        "线阵音箱"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "观众席",
+      "kind": "seating",
+      "x": 50,
+      "y": 50,
+      "w": 140,
+      "d": 50,
+      "spec": "14 × 5 × 0.8",
+      "material": "白色宴会椅",
+      "code": "P04",
+      "area": "座席区",
+      "team": "搭建二队·座席篷房",
+      "checklist": [
+        "座椅阵列"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "西排市集展棚",
+      "kind": "tent",
+      "x": 5,
+      "y": 10,
+      "w": 30,
+      "d": 90,
+      "spec": "3 × 9 × 2.5",
+      "material": "3×3m 白色篷房",
+      "code": "P05",
+      "area": "市集展棚区",
+      "team": "搭建三队·签到导视",
+      "checklist": [
+        "篷房顶",
+        "篷房围布"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "东排市集展棚",
+      "kind": "tent",
+      "x": 205,
+      "y": 10,
+      "w": 30,
+      "d": 90,
+      "spec": "3 × 9 × 2.5",
+      "material": "3×3m 白色篷房",
+      "code": "P06",
+      "area": "市集展棚区",
+      "team": "搭建三队·签到导视",
+      "checklist": [
+        "篷房顶",
+        "篷房围布"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "签到背景墙",
+      "kind": "signwall",
+      "x": 10,
+      "y": 125,
+      "w": 60,
+      "d": 10,
+      "spec": "6 × 1 × 2.4",
+      "material": "桁架+户外 PP 写真喷绘",
+      "code": "P07",
+      "area": "签到入口区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "背景墙画面"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "签到台",
+      "kind": "checkin",
+      "x": 15,
+      "y": 142,
+      "w": 40,
+      "d": 8,
+      "spec": "4 × 0.8 × 0.75",
+      "material": "雪弗板烤漆台面",
+      "code": "P08",
+      "area": "签到入口区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "签到台"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "巴公房子红砖拍照装置",
+      "kind": "decor",
+      "x": 70,
+      "y": 128,
+      "w": 25,
+      "d": 25,
+      "spec": "2.5 × 2.5 × 2.8",
+      "material": "木作+红砖肌理贴膜",
+      "code": "P09",
+      "area": "签到入口区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "拍照装置主体",
+        "红砖肌理"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    },
+    {
+      "name": "入口拱门（可通行）",
+      "kind": "arch",
+      "x": 95,
+      "y": 152,
+      "w": 50,
+      "d": 8,
+      "spec": "5 × 0.8 × 4",
+      "material": "桁架门头+喷绘",
+      "code": "P10",
+      "area": "签到入口区",
+      "team": "搭建一队·桁架舞台",
+      "checklist": [
+        "拱门门头"
+      ],
+      "target_image": "target/bagong.jpg",
+      "status": "pending"
+    }
+  ]
+}

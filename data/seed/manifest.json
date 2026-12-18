@@ -1,0 +1,14 @@
+{
+  "projects": [
+    {
+      "id": "bagong-26",
+      "sort": 1,
+      "path": "projects/bagong-26/project.json"
+    },
+    {
+      "id": "saig-26",
+      "sort": 2,
+      "path": "projects/saig-26/project.json"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+pillow==13.0.0
+fastapi==0.168.0
+uvicorn==0.57.0
+xlsxwriter==3.3.6
+pytest==9.2.0
+httpx==0.29.0

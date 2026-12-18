@@ -1,9 +1,10 @@
-import { api, pointPath, qrPath } from './api.js';
+import { api, qrPath } from './api.js';
 import { $, app, icon, esc, stamp, run, busy, toast, empty, failure, local, modal, projectSelect, selectedProject,
-  tags, badge, labels, picture, compare, bar, pct, canRectify, copyText, importModal, targetModal, qrModal } from './ui.js';
+  tags, badge, labels, picture, compare, bar, pct, canRectify, copyText, importModal, targetModal, qrButton, qrModal } from './ui.js';
 import { planmap } from './planmap.js';
 
 let data, group = 'area', filter = 'issues', summary, version = 0, groupVersion = 0;
+let loading = false;
 const compact = matchMedia('(max-width: 650px)');
 const filters = [
   ['all','总点位','grid','total'], ['passed','已完成','passed','passed'], ['missing','缺项合计','missing','missing_total'],
@@ -66,7 +67,7 @@ function renderList(scroll = false) {
         <div class="reason-cell">${issue?.diff_url ? picture(issue.diff_url,'红框差异标注图','thumb'):''}
         <span>${esc(p.reasons?.[0] || (p.status==='pending'?'等待施工人员提交现场照':'暂无差异记录'))}</span></div>
         <div class="row-actions">${canRectify(p)?`<button class="link" data-rectify="${esc(p.id)}">下发整改</button>`:
-          `<a class="link" href="${pointPath(p.id)}">${p.status==='pending'?'去打卡':'去复拍'}</a>`}
+          qrButton(p)}
           <button class="link">详情 ${icon('right',14)}</button></div></div>`;
     }).join('')}` : empty(filter==='issues' ? '当前没有待跟进的点位。' : '该状态暂无点位。')}`;
   document.querySelectorAll('#kpis [data-filter]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.filter === filter));
@@ -75,13 +76,15 @@ function renderList(scroll = false) {
 
 async function load(id, reset = false, background = false) {
   const v = ++version;
+  const grouping = groupVersion;
+  loading = true;
   if (reset) {
     filter = 'issues';
     app.innerHTML = empty('正在切换项目…');
   }
   try {
     const projects = await api.projects();
-    if (v !== version) return;
+    if (v !== version || (background && !canPoll())) return;
     const selected = selectedProject(projects, id);
     if (!selected) {
       data = null;
@@ -91,7 +94,11 @@ async function load(id, reset = false, background = false) {
     const pid = selected.id;
     const [detail, grouped, report] = await Promise.all([api.project(pid),api.stats(pid,group).catch(()=>null),api.report(pid).catch(()=>null)]);
     if (v !== version) return;
-    if (background && ($('dialog[open]') || document.activeElement?.matches('select, input, textarea') || document.hidden)) return;
+    if (background && (!canPoll() || grouping !== groupVersion)) return;
+    if (background && (!grouped || !report)) {
+      $('#sync').textContent = '更新未完成 · 显示上次数据';
+      return;
+    }
     if (background && JSON.stringify(detail) === JSON.stringify(data) && summary && grouped && report && $('#stats table') && projects.length === $('#project').options.length) {
       $('#sync').textContent = '已更新 ' + new Date().toTimeString().slice(0,8);
       return;
@@ -137,9 +144,11 @@ async function load(id, reset = false, background = false) {
     };
     if (grouped && grouped.group_by!==group) updateGroup(group);
   } catch(err) {
-    if (v!==version) return;
-    if (background && $('#sync')) $('#sync').textContent = '连接中断 · 显示上次数据';
+    if (v!==version || (background && !canPoll())) return;
+    if (background) $('#sync').textContent = '连接中断 · 显示上次数据';
     else failure(err, () => load(id));
+  } finally {
+    if (v===version) loading = false;
   }
 }
 async function wechat(pid) {
@@ -199,7 +208,7 @@ function drawer(id) {
         <button class="plain" id="qr" title="查看本点位二维码"><img src="${esc(qrPath(id))}" alt="点位二维码"></button></div>
         <div class="tags">${tags(p.checklist)}</div>
         <div class="operations">
-          <a href="${pointPath(id)}" class="btn primary">${icon('camera')}去手机 2 步补拍</a>
+          <button class="primary" data-qr>${icon('qr')}手机扫码打卡二维码</button>
           <button id="target">${icon('photo')}更换目标效果图</button>
           <button id="rectify" ${canRectify(p)?'':'disabled'}>下发整改单</button>
           <button id="accept" ${p.status==='passed'?'disabled':''}>人工复核通过</button>
@@ -213,7 +222,7 @@ function drawer(id) {
           <p>${stamp(c.created_at)}　${esc(c.worker || '未署名')} ${c.is_demo?'（演示）':''}</p>
           ${c.note?`<p>备注　${esc(c.note)}</p>`:''}<ul class="reasons">${c.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
           ${i?compare(c,p.target_url):''}</details>`).join('') || empty('暂无打卡记录')}`;
-      $('#qr',d).onclick = () => qrModal(p);
+      $('#qr',d).onclick = $('[data-qr]',d).onclick = () => qrModal(p);
       $('#rectify',d).onclick = () => review(p,'rectify',refresh);
       $('#accept',d).onclick = () => review(p,'accept',refresh);
       $('#target',d).onclick = () => targetModal(p,refresh);
@@ -227,6 +236,7 @@ app.addEventListener('click', run(async e => {
   if (b?.dataset.filter) { filter = b.dataset.filter; renderList(b.classList.contains('kpi')); }
   else if (b?.dataset.group) await updateGroup(b.dataset.group);
   else if (b?.dataset.export) await busy(b,()=>download(b.dataset.export),'生成中…');
+  else if (b?.dataset.qr) qrModal(data.points.find(p=>p.id===b.dataset.qr));
   else if (b?.dataset.rectify) review(data.points.find(p=>p.id===b.dataset.rectify),'rectify',()=>load(data.project.id));
   else pointClick(e);
 }));
@@ -234,9 +244,13 @@ document.addEventListener('keydown',e=>{
   if (['Enter',' '].includes(e.key) && e.target.matches('.map-point')) { e.preventDefault(); drawer(e.target.dataset.point); }
 });
 compact.addEventListener('change',()=>{ if ($('#planmap')) $('#planmap').innerHTML = mapContent(); });
-function poll() {
-  if (!document.hidden && data && $('#sync') && !$('.tools button:disabled') && !$('dialog[open]') && !document.activeElement?.matches('select, input, textarea')) load(data.project.id,false,true);
+function canPoll() {
+  return document.visibilityState === 'visible' && data && $('#sync') && !$('.tools button:disabled, dialog[open]')
+    && !document.activeElement?.matches('select, input, textarea');
 }
-setInterval(poll,20000);
+function poll() {
+  if (!loading && canPoll()) load(data.project.id,false,true);
+}
+setInterval(poll,3000);
 document.addEventListener('visibilitychange', poll);
 load();

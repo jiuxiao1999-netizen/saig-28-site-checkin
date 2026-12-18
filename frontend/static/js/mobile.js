@@ -68,7 +68,7 @@ async function choose(projectId) {
     const projects = await api.projects();
     const project = selectedProject(projects, projectId);
     if (!project) {
-      frame(1, `<p>尚无施工项目。</p><a class="btn" href="/admin">前往管理后台新建项目</a>`);
+      frame(1, '<p>暂无可打卡的施工项目，请联系项目负责人。</p>');
       $('#scan').onclick = run(scan);
       return;
     }
@@ -129,7 +129,7 @@ function capture(p) {
       </div>
       <label>施工人<input id="worker" name="worker" value="${esc(local('worker'))}" autocomplete="name" maxlength="40" placeholder="自动记住姓名"></label>
       <label>现场备注 <small>选填</small><input id="note" name="note" maxlength="200" placeholder="例如，已补装"></label>
-      <label class="check"><input id="demo" type="checkbox">演示测试照 <small>可在保密中心单独销毁</small></label>
+      <label class="check"><input id="demo" type="checkbox">演示测试照 <small>负责人可单独清理</small></label>
       <div class="submit-bar"><button type="submit" class="primary big" id="submit" disabled>${icon('check',21)}一键提交对照验收</button>
         <small id="progress" role="status">支持 JPG / PNG，最大 15 MB · 仅限项目内部使用</small></div>
     </form>`);
@@ -198,8 +198,7 @@ function result({ checkin: c, point: p, elapsed_ms }) {
     ${p.status === 'rectifying' ? '<p class="caution">整改尚未通过，点位仍处于待整改状态。</p>' : ''}
     ${compare(c,p.target_url)}
     <div class="stack result-actions"><button class="primary big" id="next">继续拍下一个点位 ${icon('right')}</button>
-      <button id="again">${icon('camera')}重新补拍本点位</button>
-      <a class="link" href="/?project_id=${enc(p.project_id)}">去进度大屏查看</a></div>`);
+      <button id="again">${icon('camera')}重新补拍本点位</button></div>`);
   $('#again').onclick = () => capture(p);
   $('#next').onclick = () => {
     if (scanned) location.assign('/m?project_id=' + enc(p.project_id));

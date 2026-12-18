@@ -1,6 +1,6 @@
-import { api, base64, pointPath, qrPath, validateImage } from './api.js';
+import { api, base64, qrPath, validateImage } from './api.js';
 import { $, app, icon, esc, run, busy, toast, failure, empty, stamp, projectSelect, selectedProject, local,
-  qrNote, qrButton, qrModal, pct, bar, badge, picture, modal, targetModal, importModal, auditTable } from './ui.js';
+  qrNote, qrModal, pct, bar, badge, picture, modal, targetModal, importModal, auditTable } from './ui.js';
 
 const weights = { color_shift:'主色', structure_diff:'结构', emptiness:'空场', coverage:'关键元素' };
 const names = {
@@ -100,8 +100,8 @@ function pointTable(points) {
   return `<div class="scroll"><table class="ledger"><thead><tr><th>目标效果图</th><th>点位编号 / 名称</th><th>区域 / 施工队</th><th>验收状态</th><th>轮次</th><th>点位操作</th></tr></thead>
     <tbody>${points.map(p=>`<tr><td>${picture(p.target_url,'目标效果图','thumb')}</td><td><em>${esc(p.code)}</em>${esc(p.name)}</td>
       <td>${esc(p.area_name)}<small>${esc(p.team_name)}</small></td><td>${badge(p.status)}</td><td>${esc(p.round_no)}</td>
-      <td><div class="row-actions"><button class="link" data-target="${esc(p.id)}">更换目标效果图</button>${qrButton(p)}
-      <a class="link" href="${pointPath(p.id)}">去打卡 ${icon('right',14)}</a></div></td></tr>`).join('')}</tbody></table></div>`;
+      <td><div class="row-actions"><button class="link" data-target="${esc(p.id)}">更换目标效果图</button>
+      <button class="link" data-qr="${esc(p.id)}">${icon('qr')}手机扫码打卡二维码</button></div></td></tr>`).join('')}</tbody></table></div>`;
 }
 async function ledger(id) {
   const v = ++ledgerVersion;

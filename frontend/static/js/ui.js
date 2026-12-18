@@ -44,18 +44,21 @@ const paths = {
   list:'M5 6h1m4 0h10M5 12h1m4 0h10M5 18h1m4 0h10',
 };
 export const icon = (name, size = 17) => `<svg class="icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
-const nav = [['/', '进度大屏'], ['/m','手机3步打卡'], ['/admin','管理后台'], ['/privacy','内部保密中心']];
-$('#mast').innerHTML = `<div class="wrap mast-row"><a href="/" class="brand">
+const worker = document.body.classList.contains('mobile');
+const nav = [['/', '进度大屏'], ['/admin','管理后台'], ['/privacy','内部保密中心']];
+if (!worker) $('#mast').innerHTML = `<div class="wrap mast-row"><a href="/" class="brand">
   <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#5de4bf" d="M1 3 22 14 31 9 26 17 14 30 16 19Z"/><path fill="#fff" d="M6 2 22 6 23 12ZM24 13 29 7 36 8 31 9ZM15 21 12 32 4 35Z"/></svg>
   蜂鸟<span>施工验收</span></a>
-  <nav>${nav.map(([path,title])=>`<a href="${path}" ${path===location.pathname || path==='/m' && location.pathname.startsWith('/m/')?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
+  <nav>${nav.map(([path,title])=>`<a href="${path}" ${path===location.pathname?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
   <a href="/privacy" id="safe">${icon('shield')}正在核验本机状态</a></div>`;
 async function health() {
   if (document.hidden) return;
   const h = await api.health().catch(() => null);
   const ok = h?.ok && h.outbound_requests === 0 && h.mm_hook_enabled === false;
   $('#safe').classList.toggle('warn', !ok);
-  $('#safe').innerHTML = icon('shield') + (ok ? '本地离线比对 · 照片仅项目内部使用' : h ? '请核查本机保密状态' : '服务离线 · 状态待核验');
+  const status = worker ? (ok ? '离线保密' : h ? '保密待核验' : '服务离线')
+    : (ok ? '本地离线比对 · 照片仅项目内部使用' : h ? '请核查本机保密状态' : '服务离线 · 状态待核验');
+  $('#safe').innerHTML = icon('shield') + status;
 }
 health();
 setInterval(health, 30000);
@@ -134,7 +137,7 @@ export function qrModal(p) {
     <img class="qr-large" src="${qr}" alt="点位打卡二维码">
     <p>${qrNote()}</p><input readonly aria-label="两步打卡链接" value="${esc(location.origin + url)}">
     <div class="actions"><a class="btn" download="${esc(p.code)}.png" href="${qr}">${icon('download')}下载</a>
-    <button>${icon('copy')}复制链接</button><a class="btn primary" href="${url}">2 步打卡</a></div></div>`);
+    <button>${icon('copy')}复制链接</button>${worker ? `<a class="btn primary" href="${url}">2 步打卡</a>` : ''}</div></div>`);
   $('.actions button', d).onclick = run(() => copyText(location.origin + url, $('input', d)));
 }
 export const qrNote = () => ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)

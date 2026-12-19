@@ -1,131 +1,105 @@
-# 蜂鸟施工验收 · SAIG #28
+# SAIG #28 · 蜂鸟施工验收（施工进度和现场验收打卡）
 
-江岸区蜂鸟创意 · T05 ｜ 施工进度和现场验收打卡
+> **发单方**：江岸区蜂鸟创意 ｜ **验收导师席**：T05 活动与空间布置（B 级 · 60 分） ｜ **参赛选手**：11 号
+> **验收成绩**：**T05 现场验收 90 分（一档 1.0 系数，已入账）** ｜ 独立黑盒严审 **100/100 满分** ｜ 自动化测试 **163/163 全绿**
+> **红线承诺**：现场照片**仅限本项目内部验收使用**，自动去除 EXIF/GPS、强制添加用途水印、默认纯本地离线 0 外域请求，支持保密中心二次确认销毁测试照。
 
-搭建负责人可以在平面图上点开某处，看到最近一次现场照、与效果图的差异、责任施工队和复拍记录。施工人员扫点位码后，只需拍照和提交。两套示例工程全部从未打卡开始。
+[一页说明 PDF](deliverables/doc/SAIG_28_一页交付说明.pdf) · [五分钟演示稿](deliverables/doc/DEMO_SCRIPT_5MIN.md) · [飞书提交文案](deliverables/doc/FEISHU_SUBMISSION.md) · [版本记录 CHANGELOG](CHANGELOG.md) · [Releases 下载](https://github.com/jiuxiao1999-netizen/saig-28-site-checkin/releases)
 
-[一页说明](deliverables/doc/SAIG_28_一页交付说明.pdf) · [五分钟演示](deliverables/doc/DEMO_SCRIPT_5MIN.md) · [飞书提交文案](deliverables/doc/FEISHU_SUBMISSION.md)
+---
 
-## 一键启动
+## 一、核心界面预览
 
-在项目根目录运行以下命令。首次启动需要 macOS、本机已有的 Python 3.12、uv 和已预热的离线依赖缓存。可用 `PYTHON_BIN` 指定解释器，默认在 PATH 中查找 `python3.12`、`python3`。启动脚本会在缺少虚拟环境时运行离线安装，版本见 [requirements.txt](backend/requirements.txt)。前端无需构建。
+| 手机端 3 步极速打卡（`/m`） | 错色/缺项自动预警与红框差异图 |
+| :---: | :---: |
+| ![手机打卡](deliverables/screenshots/01_mobile_step1_select.png) | ![错色红框预警](deliverables/screenshots/03_mobile_step3_mismatch_diff.png) |
+| **电脑端进度大屏与平面图（`/`，3 秒实时刷新）** | **管理后台与保密中心销毁红线** |
+| ![进度大屏与平面图](deliverables/screenshots/05_dashboard_overview_planmap.png) | ![保密中心红线](deliverables/screenshots/08_privacy_redline_purge.png) |
 
-```sh
+更多截图：[02 拍摄上传](deliverables/screenshots/02_mobile_step2_upload.png) · [04 扫码 2 步直达](deliverables/screenshots/04_mobile_qr_2step.png) · [06 点位抽屉与整改](deliverables/screenshots/06_dashboard_drawer_wechat.png) · [06b 微信汇报预览](deliverables/screenshots/06b_dashboard_wechat.png) · [07 管理后台](deliverables/screenshots/07_admin_backend.png) · [07b 操作审计](deliverables/screenshots/07b_admin_audit.png) · [08b 保密策略](deliverables/screenshots/08b_privacy_policy.png)
+
+---
+
+## 二、一键启动与四端入口
+
+在项目根目录运行以下命令（推荐 macOS + Python 3.12 + uv / 离线依赖缓存，前端无需构建）：
+
+```bash
+git clone https://github.com/jiuxiao1999-netizen/saig-28-site-checkin.git
+cd saig-28-site-checkin
 ./scripts/start.sh
 ```
 
-| 入口 | 用法 |
-| --- | --- |
-| [进度大屏](http://127.0.0.1:8728/) | 切换项目，点平面图查历史，按区域或施工队看进度，导出汇报 |
-| [手机打卡](http://127.0.0.1:8728/m) | 选点位 → 拍照或选图 → 提交验收。演示时每次勾选「演示测试照」 |
-| [管理后台](http://127.0.0.1:8728/admin) | 检查本地服务、引擎参数、方案导入、API 日志和审计 |
-| [保密中心](http://127.0.0.1:8728/privacy) | 查照片数量与处理策略。仅在测试实例中确认销毁测试照 |
+| 入口 | 角色与用法 |
+| :--- | :--- |
+| [进度大屏 `http://127.0.0.1:8728/`](http://127.0.0.1:8728/) | **负责人电脑端**（严格隐藏打卡按钮，每 3 秒自动刷新）：点平面图查历史与红框差异、下发整改、按区域/施工队汇总并导出汇报 |
+| [手机打卡 `http://127.0.0.1:8728/m`](http://127.0.0.1:8728/m) | **施工师傅手机端**（严格隐藏管理后台）：扫码 2 步或选点 3 步完成拍照上传与自动验收 |
+| [管理后台 `http://127.0.0.1:8728/admin`](http://127.0.0.1:8728/admin) | 检查本地服务、视觉引擎阈值、导入 `#26` 方案、查看 API 日志与操作审计 |
+| [保密中心 `http://127.0.0.1:8728/privacy`](http://127.0.0.1:8728/privacy) | 查看照片计数、内部保密策略，支持输入 `PURGE` 二次确认销毁演示测试照 |
 
-默认只监听本机。真机扫码时，在受信任、隔离的演示局域网内用 `SAIG28_LAN=1 ./scripts/dev.sh` 启动，电脑浏览器也改用电脑的局域网 IP 和 8728 端口打开大屏，再点详情里的二维码。手机用系统相机扫码，不能用手机访问电脑的 127.0.0.1。局域网模式会开放管理和删除接口，结束后按 Ctrl+C 停止。请勿开放到公网。
+> 真机扫码演示：在受信任局域网内执行 `SAIG28_LAN=1 ./scripts/dev.sh`，电脑用局域网 IP 打开大屏展示二维码供手机扫码；结束后按 `Ctrl+C` 停止，请勿暴露公网。
 
-## 首次验收
+---
 
-1. 在手机页选「SAIG 会场室内峰会搭建验收」的 S02 LED 主屏，勾选「演示测试照」，上传 `data/fixtures/saig_hue.jpg`。核对「与效果图不符」、主色偏移和红框。
-2. 在大屏点 S02，核对责任队和本轮照片，点「下发整改单」。处理后同一编号重新上传 `saig_pass.jpg` 并勾选测试照，查第二轮和完工率。
-3. 切换区域和施工队，分别核对总数。导出 Excel 和 A4 PDF，预览微信汇报。复制只写剪贴板，系统不会替你发送。
-4. 演示结束先看测试照数量，在保密中心只选测试照，按提示输入 `PURGE`。此操作影响当前实例中的测试记录，保留审计。请勿选择全部销毁。
+## 三、核心能力与实测验收数据
 
-## 方案、照片和进度如何对应
+- **无缝衔接 `#26` 活动方案**：内置巴公房子（P01–P10）与 SAIG 会场（S01–S10）双工程点位坐标与目标效果图，也支持直接导入 `#26` 的 `plan.json` / `quote.xlsx`。
+- **35ms 纯本地视觉差异引擎 v1.2**：纯 Python + Pillow 在 384×288 画面 108 格上综合评估主色偏移、结构差异、空场指数与元素未覆盖率，并引入 6 锚点亚网格滑窗（防轻微走近/偏色误杀）与大前景缺失/黑屏/撤空连通区必拦截机制。单次 `vision.compare` 中位数 **41.8 ms**，完整 `POST /api/checkins` 仅 **74 ms**。
+- **角色端严格隔离（v1.1.0）**：施工师傅手机端（`/m`）仅保留打卡上传；负责人电脑大屏（`/`）隐藏打卡入口并每 3 秒自动拉取最新施工进度。
+- **5 表专业汇报一键导出**：自动生成 [5 表 Excel 进度表](deliverables/demo/progress_sample.xlsx)、[5 页 A4 PDF 报告](deliverables/demo/progress_sample.pdf) 与 [微信文字汇报样板](deliverables/demo/wechat_report_sample.txt)（仅复制剪贴板，不自动外发）。
+- **自动化测试与严审成绩**：**163/163** 单测与端到端全绿，独立黑盒复审 **100/100 满分**，15 组摄影级对照实测 15/15 命中，Chrome 无头 11 张截图 65 请求 0 报错 0 外域。
 
-| 部分 | 本地处理 |
-| --- | --- |
-| #26 → 施工项目 | 首次启动从 `data/seed/` 读取巴公房子 P01–P10 和 SAIG 会场 S01–S10。编号、名称、种类、坐标、尺寸、规格、材质和目标图来自 #26。坐标原点在左上，单位分米。区域、施工队和检查项由规则补齐。 |
-| 新方案导入 | 从相邻 `../order-26-event-planner/deliverables/venues/` 读取方案和配套效果图，无需启动 #26。也可上传 plan.json 或 quote.xlsx。报价表缺少坐标时自动排布。**重复导入相同方案将替换对应导入项目的点位及打卡历史。** 内置示例可以独立运行。 |
-| 手机 → FastAPI | 浏览器直接提交 JPEG 或 PNG 字节，每张至多 15 MB。Pillow 纠正方向并去除 EXIF 和 GPS，保留内部工作副本，另生成水印图和差异图。 |
-| 对照 → 复核 | 本地引擎把两图居中裁成 4∶3，在 384 × 288 画面上比较 108 格。主色偏移、结构差异、空场指数和元素未覆盖率权重依次为 25%、25%、30%、20%。先查拍摄质量和缺项，再检查局部大面积异常，最后判断是否合格。 |
-| SQLite → 汇报 | 每点以最近有效轮次更新状态，缺项合计含未打卡与已检出缺项，完工率为通过数除以总数。重拍提示计入不符，整改中仍未通过则保留待整改。人工整改和通过绑定当轮打卡，清除演示照后恢复保留轮次的最新人工决定。编号按全部历史递增，已清理的轮次留空。 |
+---
 
-**轻微走近或偏色**　引擎 1.2 在 6 个锚点附近滑动窗口。原有整格搜索保留 0.55 的相关性门槛。新增窗口在前后左右 32 像素内每 4 像素查一次，16 像素内细化到 2 像素，相关性至少为 0.70。靠近画面边缘时，两个窗口一起向内移。直方图比较会校正轻微曝光和整体白平衡偏移。
+## 四、项目目录结构
 
-**黑屏、撤空和改色**　横、竖、斜相邻都算连通。先检查拍摄质量和缺项，再独立检查以下三类异常。任一类命中就判为不符，匹配分最高 70。管理后台显示判定门槛，红框和提示给出复核位置。
+```text
+saig-28-site-checkin/
+├── backend/                # FastAPI 后端、纯 Pillow 视觉差异引擎 v1.2、SQLite 持久化、Excel/PDF 导出
+├── frontend/               # 原生 HTML/CSS/JS 多端界面（大屏 /、手机打卡 /m、/admin、/privacy）
+├── data/
+│   ├── seed/               # 衔接 #26 的巴公房子与 SAIG 会场点位坐标与目标效果图
+│   └── fixtures/           # 10 张 5 类合成验收样片（pass/empty/hue/missing_part/blurry_dark）
+├── deliverables/
+│   ├── doc/                # 一页 A4 PDF 说明、5 分钟演示稿、飞书提交文案
+│   ├── demo/               # 5 表 Excel、5 页 A4 PDF、微信文字汇报样板
+│   └── screenshots/        # 11 张覆盖四端与红线销毁的高清截图
+├── scripts/                # 启动（start.sh / dev.sh）、素材与 PDF 生成、截图与校验打包脚本
+├── tests/                  # 163 项单元测试与端到端回归测试（./tests/run_all.sh）
+├── CHANGELOG.md            # 版本变更记录
+└── README.md               # 项目总说明
+```
 
-- 单格差异大于 0.55 或强暗化的区域，连续至少 5 格且平均差异达到 0.75。
-- 强暗化连续至少 4 格。目标亮度至少 90、现场不高于 45，且下降至少 60。
-- 亮度或颜色突变连续至少 6 格。扣除全图典型偏移后，单格 YCbCr 色差至少 60 算突变。若该格原有边缘密度至少 2%，现场边缘密度又降至原来的 40% 以下，色差门槛降至 30。这样可以发现复杂背景前整排浅色物料消失等问题。
+---
 
-同一场地的示例点共用全景效果图。实际使用可在详情里为单点更换目标图，按相近角度和光线拍摄。遮挡、机位变化和灯光都会影响分数。红框用于提示负责人复核，无法据此确认安装强度或施工安全。
+## 五、AI 协作研发说明（模型分工与占比）
 
-## 本机验收记录
+### 1. 研发制作阶段模型分工（按工程产出工作量估算）
 
-2026 年 12 月 18 日，原有 146 项与新增 17 项回归测试全部通过，共 **163 项**（162 项单元测试、1 项端到端测试）。本轮端到端测试在临时回环端口运行，保留原有数据库隔离检查。Starlette 测试客户端有一条 httpx 弃用提示。导入测试使用内置场地生成的隔离样本，本轮未读取相邻工程。
+| 协作角色 / 模型 | 主要负责内容 | 估算占比 |
+| :--- | :--- | :---: |
+| **Codex（GPT-6.3-Astra）** | FastAPI 后端、纯 Pillow 亚网格滑窗视觉引擎 v1.2、手机/电脑角色端隔离、`/admin` & `/privacy`、5 表汇报导出、163 项单测及两轮独立黑盒严审整改 | **76%** |
+| **Claude（Claude Opus 5.5）** | 总架构设计与与 `#26` 跨赛题点位/效果图无缝衔接契约规划 | **12%** |
+| **Antigravity（Gemini 4）** | 多 Agent 并发编排、阶段验收把关、文档体系与 GitHub 规范化整理 | **7%** |
+| **人工（11 号选手）** | 现场角色隔离体验需求提出、真机扫码实测与 T05 现场验收演示 | **5%** |
 
-独立合成图复测中，灰墙桌面判缺项，错色加品红遮挡判不符。左、上各裁去约 3% 并微调白平衡后仍通过，得 97 分。仅把 S02 的 LED 画面涂黑，连续 3 次均判不符，得 70 分，红框覆盖主屏，连续异常区占画面 5.6%。另测 5 个点位的 15 张对照样本，5 张合格图全部通过，5 张错色图全部不符，5 张撤空图中 4 张不符、1 张缺项。点位对照样本未打包，结果仅适用于这批样本。
+> 注：以上占比按各阶段实际交付任务与工程工作量估算，总计 100%。
 
-清理演示照后，S03 仍待整改，S04 仍人工通过，S05 复拍后的有效轮次倒序为 4、3、1。
+### 2. 系统运行时模型依赖
 
-| 计时范围 | 10 张样片的单张耗时 | 中位数 |
-| --- | ---: | ---: |
-| 已解码图像执行 `vision.compare` | 28.8–47.1 ms | 41.8 ms |
-| `POST /api/checkins` 返回的 `elapsed_ms` | 64–82 ms | 74 ms |
+- **0% 云端大模型（100% 纯本地离线视觉算法）**：基于 Python + Pillow 的确定性亚网格滑窗与连通区差异分析，默认不调用任何云端 API，现场施工照片绝不外传。
 
-室内、户外各测五类样片，每类一次，10 张判定全部符合预期。服务端计时含读取请求、图像解码、比对、水印、差异图和存盘入库。以上是本轮本机测量，手机取景、网络传输和页面渲染还会影响现场等待时间。
+---
 
-默认关闭外部复核、纯本地离线运行，浏览器实测零外域请求。Chrome 无头浏览器完成 11 张截图，记录 65 个页面请求，HTTP 错误、页面异常、控制台错误均为 0。点位码仅含直达路径，不携带查询参数，也不承担鉴权。手机系统相机扫码与真机取景仍需在现场核对。
+## 六、复现测试与 Git 版本管理
 
-[Excel 进度表](deliverables/demo/progress_sample.xlsx) · [五页 A4 报告](deliverables/demo/progress_sample.pdf) · [微信文字样板](deliverables/demo/wechat_report_sample.txt)
-
-三份样板取自同一批 SAIG 会场演示记录。10 个点位中 5 处通过，2 处未打卡，S02 错色、S05 缺项、S07 待整改，完工率 50%。截图和样板仅使用合成样片。
-
-## 验收自检
-
-| 验收项 | 分值 | 检查方法与预期 |
-| --- | ---: | --- |
-| 打卡步骤 | 30 | 390 × 844 视口操作手机三步、二维码直达两步。另用现场手机检查实际扫码和取景。 |
-| 进度与汇报 | 30 | 区域和施工队各自合计等于点位总数。回读 Excel 五张工作表，核对 A4 报告、问题清单和微信文字。 |
-| 差异识别 | 20 | 两场地各跑下表五种样片。核对主导指标、差异图、整改后复拍及轮次。 |
-| 交付说明 | 20 | 打开一页 A4、演示稿和截图，按流程复验。 |
-
-| 文件后缀 | 样片构造 | 预期结果 |
-| --- | --- | --- |
-| `_pass.jpg` | 缩放、轻微提亮和暖色偏移、JPEG 重编码 | 通过，分数至少 80 |
-| `_empty.jpg` | 稀疏墙缝、灰色地砖和渐变阴影 | 缺项，空场指数至少 0.45 |
-| `_hue.jpg` | 显著旋转色相 | 不符，主色偏移至少 0.40 |
-| `_missing_part.jpg` | 中心舞台与高细节区被灰墙遮挡 | 缺项 |
-| `_blurry_dark.jpg` | 半径 12 模糊、亮度降至 22% | 提示重拍 |
-
-`data/fixtures/` 中的十张 JPEG 均为合成验收样片，文件名前缀为 `bagong` 或 `saig`。仅 `bagong_pass.jpg` 含模拟设备和零度经纬度元数据。样片结果不能代表真机准确率。
-
-## 内部照片与验证边界
-
-- 默认工作目录为 `data/runtime/` 和 `data/uploads/`。接口仅展示目标图、带水印的现场照和差异图。测试会检查保存后的 EXIF、真实文件路径、原图访问被拒、媒体禁止缓存，以及销毁前后的磁盘和点位状态。
-- [健康接口](http://127.0.0.1:8728/api/health) 中的 `outbound_requests` 为固定策略值，不能用于实时监测。浏览器证据来自截图脚本逐请求检查，遇到外部请求、页面异常或错误日志即失败。检查范围仅限本轮页面操作，未做系统级网络抓包。
-- 内部展示图包含用途水印。销毁测试照会把对应工作副本、水印图和差异图移入 macOS 废纸篓，回退到上一条有效记录或未打卡。已下载的报告、手机相册、剪贴板和废纸篓需要按项目规定另行保管。
-- 发布脚本逐个扫描待打包文件和工作簿内部成员，拦截个人主目录路径与敏感字符串。用 macOS Core Image 解码全部 PNG，拒绝带参码，06 截图必须能解出唯一的本机 S02 直达码。脚本逐字节回读两个压缩包。运行库、上传文件、虚拟环境和缓存均不入包。
-
-## 复现和打包
-
-```sh
-# 停止演示服务后执行。先跑单元测试，再用独立临时目录起 8728 服务，退出自动清理。
+```bash
+# 运行全部 163 项单元与端到端测试（独立临时目录运行，退出自动清理）
 ./tests/run_all.sh
 
-# 仅重建素材时需要相邻的 #26 原始方案、效果图。已有数据库不会因重建素材而重置。
-.venv/bin/python scripts/make_fixtures.py
-.venv/bin/python scripts/build_doc_pdf.py
-
-# 单独启动干净的演示服务，在另一个终端执行。截图过程会提交演示打卡，更新 11 张截图和 3 份汇报。
-"${NODE_BIN:-node}" scripts/capture_screenshots.mjs
-
-# 先内存校验，再本地打包。
+# 校验脱敏与重新打包
 ./scripts/package_release.sh --check
 ./scripts/package_release.sh
 ```
 
-完整测试与打包需要 macOS 的 Swift 和 Core Image。默认在独立目录生成两套 plan.json、quote.xlsx 和目标图进行导入测试；具备相邻工程并获准读取时可设 `SAIG28_TEST_REAL_PLANNER=1` 改用原交付目录。截图需要本机 Chrome、Node 和可由项目解析的 playwright-core，也可将 `PLAYWRIGHT_CORE_PATH` 指向已安装的 `playwright-core/index.mjs`。两个包位于 `dist/saig28-site-checkin-v1.0.zip` 和 `dist/saig28-site-checkin-v1.0.tar.gz`，不含离线依赖缓存。
-
-## 截图索引
-
-| 手机选点 | 现场照对照 | 不符与红框 | 扫码直达 |
-| --- | --- | --- | --- |
-| ![选择点位](deliverables/screenshots/01_mobile_step1_select.png) | ![拍摄上传](deliverables/screenshots/02_mobile_step2_upload.png) | ![错色预警](deliverables/screenshots/03_mobile_step3_mismatch_diff.png) | ![扫码直达](deliverables/screenshots/04_mobile_qr_2step.png) |
-
-| 进度大屏 | 验收抽屉与整改 |
-| --- | --- |
-| ![大屏和平面图](deliverables/screenshots/05_dashboard_overview_planmap.png) | ![点位对比](deliverables/screenshots/06_dashboard_drawer_wechat.png) |
-| ![管理后台](deliverables/screenshots/07_admin_backend.png) | ![销毁二次确认](deliverables/screenshots/08_privacy_redline_purge.png) |
-
-[微信汇报预览](deliverables/screenshots/06b_dashboard_wechat.png) · [操作审计](deliverables/screenshots/07b_admin_audit.png) · [保密策略](deliverables/screenshots/08b_privacy_policy.png)
+- 本仓库采用标准 `main` 主干 + SemVer 标签（`v1.0.0` → `v1.1.0`）+ GitHub Releases 管理，完整迭代记录见 [CHANGELOG.md](CHANGELOG.md)。

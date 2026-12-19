@@ -1,4 +1,3 @@
-import shutil
 """Image decoding and the single storage boundary for installation evidence."""
 from functools import lru_cache
 from io import BytesIO
@@ -6,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 
 from PIL import Image, ImageOps, ImageDraw, ImageFont
 
@@ -46,10 +46,14 @@ def trash_files(files):
             subprocess.run(["/usr/bin/trash", *map(str, present)], check=True,
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         else:
-            qdir = config.DATA_DIR / "trash"
-            qdir.mkdir(parents=True, exist_ok=True)
-            for f in present:
-                shutil.move(str(f), str(qdir / f"{f.parent.name}_{f.name}"))
+            trash = config.DATA / "trash"
+            trash.mkdir(mode=0o700, exist_ok=True)
+            if trash.is_symlink() or trash.resolve() != config.DATA.resolve() / "trash":
+                raise ValueError("回收目录不安全")
+            # Separate batches and image kinds can have identical filenames.
+            batch = Path(tempfile.mkdtemp(dir=trash))
+            for file in present:
+                file.rename(batch / f"{file.parent.name}-{file.name}")
         if any(file.exists() for file in present):
             raise OSError("未能移除全部照片")
     return len(present)
@@ -91,14 +95,10 @@ def save(image, kind, name, quality=94):
 
 @lru_cache(maxsize=100)
 def font(size):
-    for candidate in (
-        "/System/Library/Fonts/STHeiti Medium.ttc",
-        "/System/Library/Fonts/Hiragino Sans GB.ttc",
-        "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
-        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
-        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
-    ):
-        file = Path(candidate)
+    for name in ("STHeiti Medium.ttc", "Hiragino Sans GB.ttc", "Supplemental/Arial Unicode.ttf",
+                 "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+                 "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"):
+        file = Path("/System/Library/Fonts") / name
         if file.is_file():
             return ImageFont.truetype(str(file), size)
     return ImageFont.truetype("DejaVuSans.ttf", size)

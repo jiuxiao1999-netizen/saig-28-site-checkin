@@ -50,7 +50,24 @@ if (!worker) $('#mast').innerHTML = `<div class="wrap mast-row"><a href="/" clas
   <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#5de4bf" d="M1 3 22 14 31 9 26 17 14 30 16 19Z"/><path fill="#fff" d="M6 2 22 6 23 12ZM24 13 29 7 36 8 31 9ZM15 21 12 32 4 35Z"/></svg>
   蜂鸟<span>施工验收</span></a>
   <nav>${nav.map(([path,title])=>`<a href="${path}" ${path===location.pathname?'aria-current="page"':''}>${title}</a>`).join('')}</nav>
-  <a href="/privacy" id="safe">${icon('shield')}正在核验本机状态</a></div>`;
+  <a href="/privacy" id="safe">${icon('shield')}正在核验本机状态</a>
+  <button type="button" id="theme-toggle">深色</button></div>`;
+const themeToggle = document.getElementById('theme-toggle');
+const themeKey = 'saig28_theme';
+function applyTheme(theme) {
+  const dark = theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  themeToggle.textContent = dark ? '浅色' : '深色';
+  themeToggle.title = '切换到' + themeToggle.textContent + '主题';
+}
+let savedTheme;
+try { savedTheme = localStorage.getItem(themeKey); } catch { /* Storage disabled */ }
+applyTheme(savedTheme);
+themeToggle.addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem(themeKey, document.documentElement.dataset.theme); } catch { /* Session only */ }
+});
+
 async function health() {
   if (document.hidden) return;
   const h = await api.health().catch(() => null);

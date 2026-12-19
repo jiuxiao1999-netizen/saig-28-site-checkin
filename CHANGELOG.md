@@ -2,6 +2,11 @@
 
 All notable changes to **SAIG #28 · 蜂鸟施工验收** are documented in this file.
 
+## [v1.2.0] - 2026-12-19
+### Added
+- **明暗主题切换**：新增浅色 / 深色主题一键切换按钮与 `localStorage` 偏好持久化，适配电脑端与手机端并严守页面 CSP 策略。
+- **README 模型来源与引用链接**：补全研发阶段与运行阶段全部 AI 模型及核心开源组件的官方来源链接。
+
 ## [v1.1.1] - 2026-12-19
 ### Added
 - 正式上线公网 HTTPS 二级域名 `https://site.wcy0926lzy.com`（支持手机端 `/m` 与电脑端 `/` 角色隔离及 HTTPS 真机扫码）。

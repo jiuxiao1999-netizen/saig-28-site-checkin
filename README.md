@@ -96,6 +96,17 @@ saig-28-site-checkin/
 
 - **0% 云端大模型（100% 纯本地离线视觉算法）**：基于 Python + Pillow 的确定性亚网格滑窗与连通区差异分析，默认不调用任何云端 API，现场施工照片绝不外传。
 
+
+### 3. 模型与核心组件官方来源及引用链接
+
+| 模型 / 组件 | 角色 | 官方来源与文档链接 |
+| :--- | :--- | :--- |
+| **OpenAI Codex** | 研发阶段后端 API、视觉引擎 v1.2、端隔离与严审 | https://openai.com/codex/ |
+| **Anthropic Claude** | 研发阶段总架构与 `#26` 跨赛题数据衔接契约 | https://www.anthropic.com/claude |
+| **Google Gemini / Antigravity** | 研发阶段多 Agent 编排与文档发布治理 | https://ai.google.dev/gemini-api/docs |
+| **FastAPI** | 后端 REST API 服务框架 | https://fastapi.tiangolo.com/ |
+| **Pillow** | 纯本地离线亚网格滑窗视觉差异与水印引擎 | https://python-pillow.org/ |
+| **XlsxWriter** | 5 表施工进度与验收汇总 Excel 导出 | https://xlsxwriter.readthedocs.io/ |
 ---
 
 ## 六、复现测试与 Git 版本管理

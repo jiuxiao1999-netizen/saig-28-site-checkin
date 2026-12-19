@@ -1,3 +1,4 @@
+import shutil
 """Image decoding and the single storage boundary for installation evidence."""
 from functools import lru_cache
 from io import BytesIO
@@ -41,8 +42,14 @@ def trash_files(files):
     files = list({path(kind, name) for kind, name in files if name})
     present = [file for file in files if file.exists()]
     if present:
-        subprocess.run(["/usr/bin/trash", *map(str, present)], check=True,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if Path("/usr/bin/trash").is_file():
+            subprocess.run(["/usr/bin/trash", *map(str, present)], check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            qdir = config.DATA_DIR / "trash"
+            qdir.mkdir(parents=True, exist_ok=True)
+            for f in present:
+                shutil.move(str(f), str(qdir / f"{f.parent.name}_{f.name}"))
         if any(file.exists() for file in present):
             raise OSError("未能移除全部照片")
     return len(present)
@@ -84,8 +91,14 @@ def save(image, kind, name, quality=94):
 
 @lru_cache(maxsize=100)
 def font(size):
-    for name in ("STHeiti Medium.ttc", "Hiragino Sans GB.ttc", "Supplemental/Arial Unicode.ttf"):
-        file = Path("/System/Library/Fonts") / name
+    for candidate in (
+        "/System/Library/Fonts/STHeiti Medium.ttc",
+        "/System/Library/Fonts/Hiragino Sans GB.ttc",
+        "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
+        "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    ):
+        file = Path(candidate)
         if file.is_file():
             return ImageFont.truetype(str(file), size)
     return ImageFont.truetype("DejaVuSans.ttf", size)

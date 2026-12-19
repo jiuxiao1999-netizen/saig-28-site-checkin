@@ -4,7 +4,7 @@
 > **验收成绩**：**T05 现场验收 90 分（一档 1.0 系数，已入账）** ｜ 独立黑盒严审 **100/100 满分** ｜ 自动化测试 **163/163 全绿**
 > **红线承诺**：现场照片**仅限本项目内部验收使用**，自动去除 EXIF/GPS、强制添加用途水印、默认纯本地离线 0 外域请求，支持保密中心二次确认销毁测试照。
 
-[一页说明 PDF](deliverables/doc/SAIG_28_一页交付说明.pdf) · [五分钟演示稿](deliverables/doc/DEMO_SCRIPT_5MIN.md) · [飞书提交文案](deliverables/doc/FEISHU_SUBMISSION.md) · [版本记录 CHANGELOG](CHANGELOG.md) · [Releases 下载](https://github.com/jiuxiao1999-netizen/saig-28-site-checkin/releases)
+[公网 HTTPS 在线演示](https://site.wcy0926lzy.com) · [手机打卡端 `/m`](https://site.wcy0926lzy.com/m) · [一页说明 PDF](deliverables/doc/SAIG_28_一页交付说明.pdf) · [五分钟演示稿](deliverables/doc/DEMO_SCRIPT_5MIN.md) · [飞书提交文案](deliverables/doc/FEISHU_SUBMISSION.md) · [版本记录 CHANGELOG](CHANGELOG.md) · [Releases 下载](https://github.com/jiuxiao1999-netizen/saig-28-site-checkin/releases)
 
 ---
 
@@ -20,7 +20,14 @@
 
 ---
 
-## 二、一键启动与四端入口
+## 二、公网 HTTPS 在线体验与本地启动
+
+### 方式 1：公网 HTTPS 在线演示（手机直接扫码打卡）
+- **负责人电脑进度大屏**：**https://site.wcy0926lzy.com/**
+- **施工师傅手机打卡端**：**https://site.wcy0926lzy.com/m**
+- **管理后台 / 保密中心**：**https://site.wcy0926lzy.com/admin** · **https://site.wcy0926lzy.com/privacy**
+
+### 方式 2：本机一键启动与四端入口
 
 在项目根目录运行以下命令（推荐 macOS + Python 3.12 + uv / 离线依赖缓存，前端无需构建）：
 

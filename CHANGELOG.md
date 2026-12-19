@@ -2,6 +2,11 @@
 
 All notable changes to **SAIG #28 · 蜂鸟施工验收** are documented in this file.
 
+## [v1.1.1] - 2026-12-19
+### Added
+- 正式上线公网 HTTPS 二级域名 `https://site.wcy0926lzy.com`（支持手机端 `/m` 与电脑端 `/` 角色隔离及 HTTPS 真机扫码）。
+- 同步补齐 Linux 云端中文字体（WenQuanYi / Noto CJK）与无 `/usr/bin/trash` 时的安全隔离回收目录兼容。
+
 ## [v1.1.0] - 2026-12-19
 ### Added & Improved
 - **角色端严格隔离与大屏实时联动**（`9cd2d8b`）：施工师傅手机端（`/m`）仅展示打卡上传，负责人电脑端（`/`、`/admin`、`/privacy`）隐藏打卡入口并支持 3 秒自动刷新。
